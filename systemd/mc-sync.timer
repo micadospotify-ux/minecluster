@@ -1,0 +1,12 @@
+[Unit]
+Description=MineCluster - Hourly World Sync Timer
+Requires=mc-sync.service
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=1h
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

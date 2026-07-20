@@ -1,0 +1,28 @@
+[Unit]
+Description=MineCluster - LAN Node Discovery Service
+After=network-online.target
+Wants=network-online.target
+Before=mc-cluster.service
+
+[Service]
+Type=simple
+User=minecraft
+Group=minecraft
+WorkingDirectory=/opt/minecluster
+ExecStart=/opt/minecluster/scripts/discovery.sh start
+Restart=always
+RestartSec=5
+
+# Need access to broadcast UDP
+AmbientCapabilities=CAP_NET_RAW CAP_NET_BROADCAST
+CapabilityBoundingSet=CAP_NET_RAW CAP_NET_BROADCAST
+PrivateTmp=true
+
+ProtectSystem=strict
+ReadWritePaths=/opt/minecluster
+
+Environment=HOME=/opt/minecluster
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[Install]
+WantedBy=multi-user.target

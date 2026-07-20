@@ -1,0 +1,35 @@
+[Unit]
+Description=MineCluster - Minecraft Server (%i)
+After=network.target mc-cluster.service
+PartOf=mc-cluster.service
+Documentation=file:///opt/minecluster/README.md
+
+[Service]
+Type=forking
+User=minecraft
+Group=minecraft
+WorkingDirectory=/opt/minecluster
+ExecStart=/opt/minecluster/scripts/start-server.sh %i
+ExecStop=/opt/minecluster/scripts/stop-server.sh %i
+PIDFile=/opt/minecluster/run/%i.pid
+Restart=on-failure
+RestartSec=15
+
+# Give server time to save on stop
+TimeoutStopSec=90
+
+# Resource limits
+LimitNOFILE=65535
+LimitNPROC=4096
+
+# Security
+ProtectSystem=strict
+ReadWritePaths=/opt/minecluster
+PrivateTmp=true
+
+# Environment
+Environment=HOME=/opt/minecluster
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[Install]
+WantedBy=multi-user.target

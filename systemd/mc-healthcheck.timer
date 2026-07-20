@@ -1,0 +1,11 @@
+[Unit]
+Description=MineCluster - Health Check Timer
+Requires=mc-healthcheck.service
+
+[Timer]
+OnBootSec=30
+OnUnitActiveSec=10
+AccuracySec=5
+
+[Install]
+WantedBy=timers.target

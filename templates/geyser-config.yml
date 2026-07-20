@@ -1,0 +1,42 @@
+# MineCluster - Geyser Config Template
+# For crossplay servers (Java + Bedrock)
+
+bedrock:
+  # Port for Bedrock clients to connect to
+  port: 19132
+  # Server list MOTD
+  motd: "MineCluster Crossplay"
+  # Server name shown in Bedrock
+  server-name: "MineCluster"
+  # Authentication type: floodgate, xbox, offline
+  auth-type: floodgate
+  # Compression level (0-9)
+  compression-level: 0
+  # Allows Bedrock to connect with XUID
+  allow-timeouts: true
+
+java:
+  # Address of the Java server (127.0.0.1 if on same machine)
+  address: 127.0.0.1
+  # Port of the Java server
+  port: 25565
+
+user:
+  # Adds a prefix to Bedrock players to distinguish them
+  add-prefix: true
+
+floodgate:
+  # Path to floodgate key file
+  key-file: /opt/minecluster/config/floodgate_public_key.pem
+
+# Miscellaneous
+remote:
+  # The number of pixels to compress images down to
+  images-pixel-width: 128
+
+chat:
+  # Chat formatting
+  enable-formattings: true
+
+metrics:
+  enabled: false

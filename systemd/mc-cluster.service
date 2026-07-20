@@ -1,0 +1,33 @@
+[Unit]
+Description=MineCluster - Minecraft Server Cluster Manager
+After=network.target
+Documentation=file:///opt/minecluster/README.md
+
+[Service]
+Type=forking
+User=minecraft
+Group=minecraft
+WorkingDirectory=/opt/minecluster
+ExecStart=/opt/minecluster/scripts/server-manager.sh start-all
+ExecStop=/opt/minecluster/scripts/server-manager.sh stop-all
+ExecReload=/opt/minecluster/scripts/server-manager.sh restart
+PIDFile=/opt/minecluster/run/cluster.pid
+Restart=on-failure
+RestartSec=10
+
+# Resource limits
+LimitNOFILE=65535
+Nice=5
+
+# Security
+ProtectSystem=strict
+ReadWritePaths=/opt/minecluster
+PrivateTmp=true
+NoNewPrivileges=false
+
+# Environment
+Environment=HOME=/opt/minecluster
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[Install]
+WantedBy=multi-user.target

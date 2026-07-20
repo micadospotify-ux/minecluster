@@ -1,0 +1,18 @@
+[Unit]
+Description=MineCluster - World Sync Service
+After=network.target mc-cluster.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=minecraft
+Group=minecraft
+WorkingDirectory=/opt/minecluster
+ExecStart=/opt/minecluster/scripts/sync-worlds.sh all
+Nice=10
+IOSchedulingClass=idle
+
+ProtectSystem=strict
+ReadWritePaths=/opt/minecluster
+
+Environment=HOME=/opt/minecluster

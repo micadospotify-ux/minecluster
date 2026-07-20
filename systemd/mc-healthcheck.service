@@ -1,0 +1,23 @@
+[Unit]
+Description=MineCluster - Health Check Service
+After=network.target mc-cluster.service
+PartOf=mc-cluster.service
+
+[Service]
+Type=simple
+User=minecraft
+Group=minecraft
+WorkingDirectory=/opt/minecluster
+ExecStart=/opt/minecluster/scripts/health-check.sh --daemon
+Restart=always
+RestartSec=5
+
+# Security
+ProtectSystem=strict
+ReadWritePaths=/opt/minecluster
+PrivateTmp=true
+
+Environment=HOME=/opt/minecluster
+
+[Install]
+WantedBy=multi-user.target
