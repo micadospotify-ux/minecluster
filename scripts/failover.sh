@@ -6,7 +6,7 @@
 #   Without args: runs automatic failover check
 #   With failover <id>: handles specific server failure
 
-set -euo pipefail
+set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BASE_DIR="$(dirname "$SCRIPT_DIR")"

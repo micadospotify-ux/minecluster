@@ -4,14 +4,13 @@ After=network.target
 Documentation=file:///opt/minecluster/README.md
 
 [Service]
-Type=forking
+Type=simple
 User=minecraft
 Group=minecraft
 WorkingDirectory=/opt/minecluster
 ExecStart=/opt/minecluster/scripts/server-manager.sh start-all
 ExecStop=/opt/minecluster/scripts/server-manager.sh stop-all
 ExecReload=/opt/minecluster/scripts/server-manager.sh restart
-PIDFile=/opt/minecluster/run/cluster.pid
 Restart=on-failure
 RestartSec=10
 

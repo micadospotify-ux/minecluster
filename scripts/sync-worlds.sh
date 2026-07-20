@@ -6,7 +6,7 @@
 #   Without args: syncs all worlds to all backups
 #   With sync-single: syncs world to a specific server
 
-set -euo pipefail
+set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BASE_DIR="$(dirname "$SCRIPT_DIR")"

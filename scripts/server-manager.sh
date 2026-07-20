@@ -19,7 +19,7 @@
 #   nodes          - Show discovered cluster nodes
 #   import-nodes   - Import discovered servers to config
 
-set -euo pipefail
+set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BASE_DIR="$(dirname "$SCRIPT_DIR")"
@@ -236,7 +236,7 @@ case "${1:-help}" in
     start-all)
         for sid in $(get_all_server_ids); do
             if [ "$(get_server_config "$sid" "ENABLED")" == "true" ]; then
-                start_server "$sid"
+                start_server "$sid" || log warn "Failed to start $sid, continuing..."
             fi
         done
         ;;

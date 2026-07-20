@@ -10,7 +10,7 @@
 #   export      - Export discovered nodes to servers.conf
 #   nodes       - List known node IDs
 
-set -euo pipefail
+set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BASE_DIR="$(dirname "$SCRIPT_DIR")"
@@ -99,7 +99,7 @@ build_heartbeat() {
     local_ip=$(get_local_ip)
 
     local hostname
-    hostname=$(hostname -f 2>/dev/null || hostname)
+    hostname=$(cat /proc/sys/kernel/hostname 2>/dev/null || uname -n)
 
     # Gather info about local servers
     local server_list="[]"
